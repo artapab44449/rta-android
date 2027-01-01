@@ -49,6 +49,7 @@ jobs:
         run: |
           buildozer android debug || true
 
+      - 
       - name: Install stable Android SDK tools
         run: |
           SDK_ROOT="$HOME/.buildozer/android/platform/android-sdk"
@@ -61,23 +62,15 @@ jobs:
 
           yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses || true
 
-          VERSION=$("$SDKMANAGER" --sdk_root="$SDK_ROOT" --list 2>/dev/null \
-            | grep -oE 'build-tools;[0-9]+\.[0-9]+\.[0-9]+' \
-            | sort -Vu | tail -n 1 | cut -d';' -f2)
-
-          if [ -z "$VERSION" ]; then
-            echo "No stable build-tools version found"
-            exit 1
-          fi
-
-          echo "Installing stable build-tools $VERSION"
-
-          API=$(grep '^android.api' buildozer.spec | tail -n 1 | cut -d= -f2 | tr -d ' ')
-
-          "$SDKMANAGER" --sdk_root="$SDK_ROOT" \
+          "$SDKMANAGER" --sdk_root="$SDK_ROOT" --channel=0 \
             "platform-tools" \
-            "build-tools;$VERSION" \
-            "platforms;android-$API"
+            "build-tools;35.0.0" \
+            "platforms;android-35"
+
+          test -x "$SDK_ROOT/build-tools/35.0.0/aidl"
+          test -d "$SDK_ROOT/platforms/android-35"
+
+          echo "Android SDK tools installed successfully"
 
       - name: Build APK
         run: buildozer android debug
