@@ -49,7 +49,7 @@ jobs:
         run: |
           buildozer android debug || true
 
-      - 
+
       - name: Install stable Android SDK tools
         run: |
           SDK_ROOT="$HOME/.buildozer/android/platform/android-sdk"
