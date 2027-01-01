@@ -6,6 +6,7 @@ source.dir = .
 source.include_exts = py,kv,db,gz,txt,png,jpg
 version = 0.03
 requirements = python3,kivy
+p4a.branch = develop
 orientation = portrait
 fullscreen = 0
 android.api = 35
